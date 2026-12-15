@@ -20,6 +20,8 @@ for(const [q,p] of Object.entries(P)){
  assert.ok(p.n&&p.xy.every(Number.isFinite),q);
  for(const ref of [...p.p,...p.m,...p.sib])assert.ok(P[ref]&&ref!==q,q+' → '+ref);
  for(const mate of p.m)assert.ok(P[mate].m.includes(q),'Reciprocal record missing at '+q);
+ assert.ok(p.p.length<=2);
+ if(p.p.length===2)assert.ok(P[p.p[0]].s===1&&P[p.p[1]].s===2,'Check the paternal/maternal order for '+q);
  parents+=p.p.length;marriages+=p.m.length/2;
  for(const [k,a,b,t] of p.t||[]){
   assert.ok(G.places[k]&&a<=b&&t,q+' '+t);terms++
@@ -61,6 +63,12 @@ for(const m of read('index.html').matchAll(/(?:src|href)="([^"]+)"/g)){
 }
 if(process.env.CHECK_MANIFEST){
  const files=read('FILES.sha256').trim().split(/\r?\n/);
+ const listed=files.map(f=>f.split('  ')[1]).sort();
+ const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).filter(e=>!e.name.startsWith('.')).flatMap(e=>{
+  const file=path.join(dir,e.name);
+  return e.isDirectory()?walk(file):[path.relative(root,file).split(path.sep).join('/')]
+ });
+ assert.deepEqual(listed,walk(root).filter(f=>f!=='FILES.sha256').sort(),'Incomplete static file list');
  for(const f of files){
   const [digest,name]=f.split('  ');
   assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex'),digest,name)

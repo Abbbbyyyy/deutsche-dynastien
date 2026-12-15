@@ -72,7 +72,7 @@ try{
  console.log('Multiple marriages OK · no false second-parent attribution');
  await page.goto(base+'#tree/Q105013');await wait();
  const stats=await page.evaluate(()=>{
-  const failures=[],orphan=all.find(q=>!P[q].p.length&&!P[q].m.length&&!P[q].ch.length&&!P[q].sib.length);
+  state.depth=5;const failures=[],orphan=all.find(q=>!P[q].p.length&&!P[q].m.length&&!P[q].ch.length&&!P[q].sib.length);
   const yearIssues=[];
   for(let year=718;year<=1945;year++){
    const list=termsForYear(year),keys=uniq(list.map(t=>t.k)),k=featuredRegion(year,keys);
@@ -83,6 +83,8 @@ try{
    try{
     const model=chartContent(q,390,546);
     if(!model.svg||/NaNpx|Infinitypx|undefinedpx/.test(model.svg)||model.sp&&!P[q].m.includes(model.sp))failures.push(q);
+    const lineage=lineageChart(q,true,390,546);
+    if(!lineage.svg||/(?:NaN|Infinity|undefined)(?:px|[ ,]|")/.test(lineage.svg.replace(/data:image\/[^"]+/g,""))||!Number.isFinite(lineage.cy))failures.push('roots:'+q);
     if(!P[q].t)continue;
     const t=leadingTerm(P[q]);
     if(t&&(!Number.isFinite(t.a)||!Number.isFinite(t.b)))failures.push(q);
@@ -94,7 +96,7 @@ try{
   return {failures:failures.slice(0,10),yearIssues,orphan,roles:jurisdictions.length}
  });
  assert.deepEqual(stats.failures,[]);assert.deepEqual(stats.yearIssues,[]);
- console.log('All 3,972 family layouts,',stats.roles,'jurisdictions and 1,228 year queries OK');
+ console.log('All 3,972 family and ancestry layouts,',stats.roles,'jurisdictions and 1,228 year queries OK');
  await page.goto(base+'#tree/'+stats.orphan);await wait();
  assert.equal(await $('.isolated').isVisible(),true);await status('missing-family');
  await page.goto(base+'#map/1715/pr');await wait();
@@ -105,6 +107,14 @@ try{
   assert.equal(m[0],y);assert.ok(m[1]>0);assert.ok(m[2].includes(String(y)))
  }
  console.log('Rendered all',sheets.length,'reference sheets');
+ await page.goto(base+'#map/1786/pr');await wait();
+ assert.ok((await $('#mapProfile').innerText()).includes('8 月 17 日'));
+ assert.equal(await page.locator('.succession-refs a').count(),2);
+ assert.deepEqual(await page.locator('.map-result .map-card').evaluateAll(nodes=>nodes.slice(0,2).map(n=>n.dataset.v)),['Q33550','Q152229']);
+ await page.click('.compare-sides');await page.waitForSelector('#routeBox');
+ await page.click('[data-act=pairMode][data-v=kin]');
+ assert.deepEqual(await page.locator('.step-card').evaluateAll(nodes=>nodes.map(n=>n.dataset.v)),['Q33550','Q213658','Q152229']);
+ console.log('1786 succession and source links OK');
  await page.close();
  const failure=await browser.newPage({viewport:{width:1024,height:768}});failure.setDefaultTimeout(5000);
  await failure.route('**/atlas.js',r=>r.abort(),{times:1});

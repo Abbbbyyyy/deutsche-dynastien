@@ -152,7 +152,7 @@ function routePanel(from=state.q,to='',mode='kin'){
    const arr=searchSet(input.value,9);
    el('matches').innerHTML=arr.map(q=>personLine(q,label(q),'choosePath').replace('data-v="'+q+'"','data-v="'+i+'/'+q+'"')).join('')||'<p class="muted">未找到这个名字。</p>'
   };
-  input.onkeydown=e=>{if(e.key==='Enter')$('#matches button')?.click();if(e.key==='ArrowDown'){e.preventDefault();$('#matches button')?.focus()}}
+  input.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();$('#matches button')?.click()}if(e.key==='ArrowDown'){e.preventDefault();$('#matches button')?.focus()}}
  }
  result();if(!to)el("path1").focus()
 }

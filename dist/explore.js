@@ -32,7 +32,7 @@ function searchOpen(){
  updateSearch('');const input=el('finder');input.focus();input.oninput=()=>updateSearch(input.value.trim());
  input.onkeydown=e=>{
   if(e.isComposing)return;
-  if(e.key==='Enter'&&input.value.trim())$('#searchResults button')?.click();
+  if(e.key==='Enter'&&input.value.trim()){e.preventDefault();$('#searchResults button')?.click()}
   if(e.key==='ArrowDown'){e.preventDefault();$('#searchResults button')?.focus()}
  };
  el('searchResults').onkeydown=e=>{
@@ -95,7 +95,7 @@ actions.graphPeople=()=>{
   const result=searchSet(field.value,60,ids);
   el('graphMatches').innerHTML=result.map(q=>personLine(q,life(q)+' · '+(P[q].h||label(q)),'graphTarget')).join('')||'<p class="empty">当前范围没有匹配人物。</p>'
  }
- field.oninput=filter;field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('#graphMatches button')?.click()};
+ field.oninput=filter;field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#graphMatches button')?.click()}};
  filter();field.focus()
 };
 

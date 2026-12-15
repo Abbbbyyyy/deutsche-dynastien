@@ -206,11 +206,21 @@ function renderTree(){
   const slim=w<=690;
   if(key!==previous){
    previous=key;
-   model=roots?lineageChart(p.id,slim):chartContent(p.id,w,h);
+   model=roots?lineageChart(p.id,slim,w,h):chartContent(p.id,w,h);
    const focused=document.activeElement?.dataset?.hover;
    world.innerHTML=model.svg;
    world.classList.remove('tracing');
-   if(roots)el('rootKeys').innerHTML=rootKeys(model);
+   if(roots){
+    el('rootKeys').innerHTML=rootKeys(model);
+    world.classList.toggle('root-compact',model.compact);
+    world.classList.toggle('root-mini',model.mini);
+    world.classList.toggle('root-title',model.role);
+    world.style.setProperty('--root-label',clamp(model.gap/7.1,12,16)+'px');
+    world.style.setProperty('--root-dates',clamp(model.gap/7.9,11,14)+'px');
+    const overflow=model.wide*Math.min(1,h/model.high)>w+5;
+    const subtitle=$('.title-group small',stage);
+    if(subtitle){subtitle.textContent=overflow?'左右拖动查看祖辈':sub;subtitle.classList.toggle('overflow-tip',overflow)}
+   }
    else{
     world.classList.toggle('short',model.short);world.classList.toggle('tight',model.small);world.classList.toggle('miniature',model.narrow);
     world.style.setProperty('--node-font',model.font+'px');
@@ -221,13 +231,20 @@ function renderTree(){
    if(focused&&!profile.open)$$('.node-main',world).find(b=>b.dataset.hover===focused)?.focus({preventScroll:true});
   }
   if(!roots)return {w,h:model.high,y:model.cy,max:1,min:.76};
-  const width=Math.min(model.wide,slim?565:1480),auto=Math.min(w/width,h/(model.high+10));
-  world.style.setProperty('--boost',clamp(.96/auto,1,1.31));world.style.setProperty('--mobile-font',clamp(13/auto,16,21)+'px');
-  return {w:width,h:model.high+10,y:model.cy,max:1.12,min:slim?.63:.55};
+  return {w:Math.min(model.wide,w),h:model.high,y:model.cy,max:1};
  }
  const view=connectPan(host,(z,x,y)=>{world.style.transform=`translate(${x}px,${y}px) scale(${z})`},layout);
- if(roots&&model.layers>(host.clientWidth<=690?3:4)){
-  const note=document.createElement('span');note.className='pan-hint';note.textContent='拖动查看两侧祖辈';host.appendChild(note);setTimeout(()=>note.remove(),4100)
+ if(roots){
+  // A tab stop outside a panned chart should bring the selected record back into view.
+  host.addEventListener('focusin',e=>{
+   const node=e.target.closest('.tree-node');
+   if(!node||!e.target.matches(':focus-visible'))return;
+   const bounds=host.getBoundingClientRect(),rect=$('.node-main',node).getBoundingClientRect();
+   const offset=(start,end,lo,hi)=>start<lo?lo-start:end>hi?hi-end:0;
+   const dx=offset(rect.left,rect.right,bounds.left+10,bounds.right-10);
+   const dy=offset(rect.top,rect.bottom,bounds.top+10,bounds.bottom-10);
+   if(dx||dy)actions.translate([dx,dy])
+  });
  }
  const turn=(next)=>{
   state.childStart=next;view.reset();writeHash();
@@ -280,6 +297,15 @@ function renderWeb(host){
    const r=clamp((nearby?30:filtered?17:p.main?10:p.t?7:5)*z, q===here?5:p.main?3.2:1.7,nearby?40:32)/z;
    if(q===here){ctx.beginPath();ctx.arc(x,y,r+5/z,0,Math.PI*2);ctx.lineWidth=2/z;ctx.strokeStyle=dark?'#f5cb84':'#7c1722';ctx.stroke()}
    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=dark?(q===here?'#ffe3a1':p.main?'#ee9e85':p.t?'#e3bd6a':'#9aab99'):(q===here?'#7e1920':p.main?'#963832':p.t?'#ac7731':'#766954');ctx.fill();
+   if(!C[q]&&r*z>=12){
+    ctx.save();ctx.clip();ctx.fillStyle=dark?'#283831':'#eadfc9';
+    ctx.fillRect(x-r,y-r,r*2,r*2);
+    ctx.fillStyle=dark?'#b9a582':'#908069';
+    ctx.beginPath();ctx.arc(x,y-.28*r,.32*r,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(x,y+.77*r,.71*r,.65*r,0,0,Math.PI*2);ctx.fill();
+    ctx.restore();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.lineWidth=1.4/z;ctx.strokeStyle=dark?'#d5b374':'#967343';ctx.stroke()
+   }
    if((z>.87||filtered&&z>.31)&&C[q]){
     let im=loaded[q];if(!im){im=new Image();loaded[q]=im;im.onload=schedule;readPlate(q).then(src=>{if(src&&canvas.isConnected)im.src=src})}
     if(im.complete&&im.naturalWidth){ctx.save();ctx.clip();ctx.drawImage(im,x-r,y-r,r*2,r*2);ctx.restore()}

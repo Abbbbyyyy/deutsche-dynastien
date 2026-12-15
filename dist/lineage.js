@@ -24,42 +24,82 @@ function trailBtn(){
  let label=last.q===state.q?'上一幅家谱':compactName(last.q);
  return `<button type="button" class="trail-back" data-act="stepTree" title="返回${esc(names(last.q))}的谱系" aria-label="返回${esc(names(last.q))}的谱系">${ic('back',16)}<span>${esc(label)}</span></button>`
 }
-function lineageChart(q,slim){
- const layers=state.depth||(slim?3:4),gap=slim?141:179,step=slim?207:199;
+function lineageChart(q,slim,w=el('treeArea')?.clientWidth||960,h=el('treeArea')?.clientHeight||620){
+ const layers=state.depth||(slim?3:4);
  let deepest=0,maxX=0,missing=0,numNodes=0,leaves=0;
  const html=[],lines=[],uniqSeen=new Set();
  function layout(v,level){
   let kids=level+1<layers?P[v].p.map(t=>layout(t,level+1)):[];
-  let index=kids.length?kids.reduce((a,b)=>a+b.index,0)/kids.length:leaves++;
+  if(!kids.length)leaves++;
   if(level+1<layers)missing+=Math.max(2-kids.length,0);
   deepest=Math.max(deepest,level);numNodes++;uniqSeen.add(v);
-  return {v,kids,index,level}
+  return {v,kids,level,x:0}
  }
- const top=layout(q,0),center=top.index;
+ const top=layout(q,0);
+ // Keep vertical fit independent of the length of the outer generations.
+ const rows=deepest+1,compact=h/rows<107,mini=h/rows<80;
+ const gap=clamp((w-8)/Math.max(2,leaves),slim?Math.min((w-8)/4,108):116,slim?158:202);
+ const d=clamp(Math.floor((h-14)/rows)-(mini?40:compact?52:72),mini?38:compact?41:46,Math.min(90,gap*.82));
+ const radius=level=>Math.round((level>1?d:level?Math.min(d+6,96):Math.min(d+(mini?8:compact?14:deepest>=3?21:38),124))/2);
+ const topPad=radius(deepest)+(deepest?(mini?17:compact?20:30):67);
+ const role=!!P[q].show&&!compact&&h/rows>126;
+ const bottomPad=radius(0)+(mini?27:compact?45:role?83:57);
+ const labelH=mini?23:compact?38:46;
+ const step=clamp(Math.floor((h-topPad-bottomPad-6)/Math.max(1,deepest)),d+labelH+(mini?17:compact?19:32),244);
+ const high=topPad+deepest*step+bottomPad+6,cy=high/2;
+ // Start at the reader's end of the chart. A prolific branch must never
+ // push both parents off a phone. Extend only the crowded upper rows.
+ const nearGap=Math.min(Math.max(0,w-8)/4,slim?144:230);
+ let row=[top];
+ for(let level=1;level<=deepest;level++){
+  const next=[],spacing=level===1?Math.max(gap,nearGap*2):level===2?Math.max(gap,nearGap):gap;
+  for(const n of row)for(const [i,kid] of n.kids.entries()){
+   kid.x=n.x+(i-(n.kids.length-1)/2)*spacing;
+   next.push(kid)
+  }
+  if(level>2){
+   const left=[],right=[];
+   for(let i=0,j=next.length-1;i<next.length;i++,j--){
+    left[i]=i?Math.max(next[i].x,left[i-1]+gap):next[i].x;
+    right[j]=j<next.length-1?Math.min(next[j].x,right[j+1]-gap):next[j].x
+   }
+   next.forEach((n,i)=>n.x=(left[i]+right[i])/2)
+  }
+  row=next
+ }
  function draw(n){
-  const {v,kids,index,level}=n,x=(index-center)*gap,y=(deepest-level)*step+85,r=level===0?56:level===1?48:44;
+  const {v,kids,level,x}=n,y=(deepest-level)*step+topPad+3,r=radius(level);
   maxX=Math.max(maxX,Math.abs(x));
-  html.push(nodeHTML(v,x,y,r,level===0?'central selected lineage':'above lineage'));
+  const width=level===0?Math.min(280,w-18):level===1?Math.min((w-12)/2,196):Math.min(gap-9,196);
+  html.push(nodeHTML(v,x,y,r,level===0?'central selected lineage':'above lineage','',width));
   kids.forEach(draw);
   if(!kids.length)return;
-  const parentR=level===0?48:44,ay=y-step,sourceBottom=ay+parentR+65,upper=y-r-3;
+  const parentR=radius(level+1),ay=y-step,sourceBottom=ay+parentR+labelH;
+  const crownHeight=isMonarch(P[v])?Math.min(mini?14:compact?16:27,Math.ceil(.25*r*2)+3):3;
+  const upper=y-r-crownHeight;
   if(kids.length===2){
-   const [l,rp]=kids,xa=(l.index-center)*gap,xb=(rp.index-center)*gap;
+   const [l,rp]=kids,xa=l.x,xb=rp.x;
    const joined=P[l.v].m.includes(rp.v);
    lines.push(joined?`<path class="marriage" data-kin="${l.v} ${rp.v}" d="M${xa} ${ay-2}H${xb}M${xa} ${ay+2}H${xb}"/>`:`<path class="blood" data-kin="${l.v} ${rp.v}" d="M${xa} ${ay}H${xb}"/>`);
-   lines.push(`<path class="blood" data-kin="${[v,...kids.map(n=>n.v)].join(' ')}" d="M${x} ${ay+4}V${upper}"/><path class="jewel" data-kin="${[v,...kids.map(n=>n.v)].join(' ')}" d="M${x} ${ay-6}l6 6-6 6-6-6Z"/>`)
-  }else lines.push(`<path class="blood" data-kin="${[v,...kids.map(n=>n.v)].join(' ')}" d="M${x} ${sourceBottom}V${upper}"/>`)
+  }
+  const origin=kids.length===2?(kids[0].x+kids[1].x)/2:kids[0].x;
+  const start=kids.length===2?ay+4:sourceBottom;
+  const ids=[v,...kids.map(n=>n.v)].join(' ');
+  const turn=sourceBottom+(upper-sourceBottom)*.48;
+  const route=x===origin?'V'+upper:`V${sourceBottom}C${origin} ${turn} ${x} ${turn} ${x} ${upper}`;
+  lines.push(`<path class="blood" data-kin="${ids}" d="M${origin} ${start}${route}"/>`);
+  if(kids.length===2)lines.push(`<path class="jewel" data-kin="${ids}" d="M${origin} ${ay-5}l5 5-5 5-5-5Z"/>`);
  }
  draw(top);
- const cy=deepest*step*.5+125;
- const note=deepest?'':'<p class="root-empty">本谱暂未收录其父母</p>';
- return {svg:`<svg class="kin-lines" width="1" height="1" aria-hidden="true">${lines.join('')}</svg>`+html.join('')+note,wide:Math.max(slim?470:690,2*maxX+gap+18),high:deepest*step+252,cy,sp:'',layers,unique:uniqSeen.size,missing,repeated:numNodes-uniqSeen.size}
+
+ const note=deepest?'':'<p class="root-empty" style="top:2px;margin:0">本谱暂未收录其父母</p>';
+ return {svg:`<svg class="kin-lines" width="1" height="1" aria-hidden="true">${lines.join('')}</svg>`+html.join('')+note,wide:2*maxX+gap+6,high,cy,sp:'',layers,unique:uniqSeen.size,missing,repeated:numNodes-uniqSeen.size,compact,mini,role,gap}
 }
 function rootKeys(model){
- return `<div class="depth-bar"><button class="lineage-hint" title="查看祖谱说明" data-act="lineageInfo">${ic('info',15)}<span>${model.unique} 人</span></button>${[3,4,5].map(i=>`<button type="button" class="${i===model.layers?'active':''}" data-act="depth" data-v="${i}" aria-pressed="${i===model.layers}">${i} 代</button>`).join('')}</div>`
+ return `<div class="depth-bar"><button class="lineage-hint" title="查看祖谱说明" aria-label="查看祖谱说明，收录 ${model.unique} 人" data-act="lineageInfo">${ic('info',15)}<span>${model.unique} 人</span></button>${[3,4,5].map(i=>`<button type="button" class="${i===model.layers?'active':''}" data-act="depth" data-v="${i}" aria-pressed="${i===model.layers}">${i} 代</button>`).join('')}</div>`
 }
 actions.lineageInfo=()=>{
- let a=lineageChart(state.q,el('treeArea')?.clientWidth<690);
+ let a=lineageChart(state.q,el('treeArea')?.clientWidth<=690);
  showPanel('如何读祖谱',`<article class="about"><p>从下方的${esc(names(state.q))}沿金线上溯。父母并列时，左侧为父系，右侧为母系。双线表示有记录的婚姻，单线只表示亲子关系。</p><p>本图选择 ${a.layers} 代，包含本人，共显示 ${a.unique} 位人物。${a.repeated?'其中有 '+a.repeated+' 个位置是经不同路径出现的同一人。':''}缺少记录的分支会提前结束。</p><p>点开肖像可以阅读档案，或将祖辈设为新的起点，继续向前追溯。祖谱较宽时，可拖动图面或缩小查看。</p></article>`,'mode-panel')
 };
 

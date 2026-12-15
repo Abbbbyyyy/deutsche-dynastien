@@ -50,6 +50,7 @@ function yearReading(y){
  const paragraph=dated||milestone?.[1]||commentaryFor(y);
  const concurrent=polities.filter(([a,b])=>y>=a&&y<=b);
  return `<h3>${y} 年 · ${heading}</h3><p>${esc(paragraph)}</p>
+ ${y===1786?`<div class="sources succession-refs">${urlLink('https://www.deutsche-biographie.de/pnd118535749.html','《德意志传记》· 腓特烈二世')}${urlLink('https://www.deutsche-biographie.de/pnd11869362X.html','《德意志传记》· 腓特烈·威廉二世')}</div>`:''}
  ${concurrent.length?`<div class="political-key"><span>同年政体</span>${concurrent.map(([, ,n,k])=>`<button data-act="mapPick" data-v="${k}">${esc(n)}</button>`).join('')}</div>`:''}${mapStoryLink(y)}`;
 }
 function commonUnits(snap,pair){

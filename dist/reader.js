@@ -63,7 +63,7 @@ function creditLink(c){
  if(!c)return '';
  let [name,artist,license,url]=c;
  const link='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(name.replace(/ /g,'_'));
- return `<span class="credit">${urlLink(link,name)}${artist?' · '+esc(artist):''} · ${url&&/^https?:/.test(url)?urlLink(url,license):esc(license)}</span>`
+ return `<span class="credit">${urlLink(link,name)}${artist?' · '+esc(artist):''} · ${url&&/^https?:/.test(url)?urlLink(url.replace(/^http:\/\/creativecommons\.org\//,'https://creativecommons.org/'),license):esc(license)}</span>`
 }
 function artInfo(q){
  if(!C[q])return '本版未收录可用肖像，轮廓仅作占位。';
@@ -115,9 +115,9 @@ function openPerson(q,back=false){
  const relatives=kin?`<section id="related"><h3>家庭关系</h3>${kin}</section>`:'<p class="muted">本版未录入可核对的直系亲属或婚配记录。</p>';
  const tabs=[['reigns','任期',reign],['events','生平',chronology],['related','亲属',kin],['peers','同时代',peers],['bioAtlas','地图',map],['documents','史料',1]];
  const nav=`<nav class="inside" aria-label="档案目录">${tabs.filter(x=>x[2]).map(([id,name])=>`<button data-act="bioScroll" data-v="${id}">${name}</button>`).join('')}</nav>`;
- profile.innerHTML=`<div class="profile-top">${sheetGrip()}${nbar}<div><span id="shelfNotice" role="status"></span>${readingButton()}${bookmarkBtn(q)}${iconBtn("copy","复制人物链接","copyPerson",q)}${iconBtn('close','关闭档案','closePerson')}</div></div>
+ profile.innerHTML=`<div class="profile-top">${sheetGrip()}${nbar}<div><span id="shelfNotice" role="status"></span>${readingButton()}${bookmarkBtn(q)}${iconBtn("copy",location.protocol==="file:"?"复制人物编号":"复制人物链接","copyPerson",q)}${iconBtn('close','关闭档案','closePerson')}</div></div>
  <div class="profile-content">${reading?full:card}${shortcuts}${reading?nav+tenures+intro:intro+nav+tenures}
- ${chronology}${relatives}${peers}${map}${storyJump(q)}<section id="documents"><h3>史料与图像</h3><div class="sources">${dg}${wp}${p.source?urlLink(p.source[1],p.source[0]):''}${q.startsWith('Q')?urlLink('https://www.wikidata.org/wiki/'+q,'Wikidata 亲缘记录 · '+q):''}</div>
+ ${chronology}${relatives}${peers}${map}${storyJump(q)}<section id="documents"><h3>史料与图像</h3><div class="sources">${dg}${wp}${p.source?urlLink(p.source[1],p.source[0]):''}${q.startsWith('Q')?urlLink('https://www.wikidata.org/wiki/'+q,'Wikidata 亲缘记录 · '+q):'<span class="muted">本地档案编号 · '+esc(q)+'</span>'}</div>
  ${regionalRefs(q).length?`<div class="caption ref-cap">相关时代与制度</div>${refLinks(regionalRefs(q))}`:''}
  <div class="source-note"><p>${artInfo(q)}</p>${creditLink(C[q])}${objectFootnote(q)}</div></section></div>`;
  showArchive(q);
@@ -130,9 +130,10 @@ profile.addEventListener('close',()=>{if(!profile.open){resetArchive();profileHi
 actions.findFrom=q=>{routePanel(q)};
 actions.personBack=()=>{let [q,y]=profileHistory.pop();openPerson(q,true);profile.scrollTop=y};
 actions.copyPerson=async q=>{
- let url=location.href.split('#')[0]+'#tree/'+q+'/family/-/0/0/0/bio/'+q+(profile.classList.contains('reading')?'/read':'');
- try{await navigator.clipboard.writeText(url);let b=$('[data-act=copyPerson]',profile);if(b){b.innerHTML=ic('check');setTimeout(()=>b.innerHTML=ic('copy'),1500)}}catch{
-  showPanel("人物链接",`<p class="muted">复制地址可在同一份站点中重新打开档案。</p><div class="inputbox"><input readonly value="${esc(url)}"></div>`);$('input',panel).select()
+ const local=location.protocol==='file:';
+ const url=local?q:location.origin+location.pathname+'#tree/'+q+'/family/-/0/0/0/bio/'+q+(profile.classList.contains('reading')?'/read':'');
+ try{await navigator.clipboard.writeText(url);let b=$('[data-act=copyPerson]',profile);if(b){b.innerHTML=ic('check');if(local)toast('已复制 '+q+' · 在检索框粘贴编号即可查找');setTimeout(()=>b.innerHTML=ic('copy'),1500)}}catch{
+  showPanel(local?'人物编号':'人物链接',`<p class="muted">${local?'在任意一份图谱中检索这个编号，即可重新打开人物档案。':'复制地址可在同一份站点中重新打开档案。'}</p><div class="inputbox"><input aria-label="${local?'人物编号':'人物链接'}" readonly value="${esc(url)}"></div>`);$('input',panel).select()
  }
 };
 function aboutPage(){
@@ -146,7 +147,7 @@ function aboutPage(){
  <p>在家谱上方切换到“血缘追溯”，可选三、四或五代。电脑上把指针移到肖像右下的小圆钮，可直接以该人物为中心。左上角的返回箭头可退回上一幅家谱。</p>
  <p>默认先展示最多六名子女，窄屏先展示三名。点“另有”展开，用下方箭头按出生先后翻页，点中间的数字可打开子女名册。金线从一人下方引出时，仅表示这位中心人物与下排子女的关系。多次婚姻可切换配偶。只列共同子女时，不排除某人另有其他家庭。两人之间缺少婚姻记录时，不补画双线。</p>
  <p>点开档案中的肖像可以放大查看和查找原图。点“生平纪事”里的年份可打开当年地图。用右上角的书签收藏人物，回到“人物索引”的分类菜单选择“我的收藏”或“最近查看”。收藏保存在本机浏览器，最近查看只在当前页面保留。</p>
- <p>检索框可以查人物、家族、在位年份和历史事件。输入“1888”可看三帝之年的地图，输入“七年战争”可查相关纪事。在完整家族树中，选择“本家族”或“近亲”缩小范围，点人数按钮可在图中定位。</p>
+ <p>检索框可以查人物、编号、家族、在位年份和历史事件。离线版档案的复制按钮只复制人物编号，便于跨设备查阅。输入“1888”可看三帝之年的地图，输入“七年战争”可查相关纪事。在完整家族树中，选择“本家族”或“近亲”缩小范围，点人数按钮可在图中定位。</p>
  <p>滚轮、双指或加减按钮缩放，按住空白处拖动或用方向键平移，按 0 复位。按 / 搜索，按 Esc 关闭。完整家族树按大致出生年代从上到下排布，部分年代缺失者仅在排版时估算位置。虚线表示政职关联，不能用作血缘证据。</p>
  <p>“王位继承线”按同一职衔的起年排列，王号变更与单独摄政会标明。点击交接处可查阅双方的亲缘。跨家族婚配不必然具有政治动机。“同时代人物”按任期是否重合选取，不能据此推断二人相识或结盟。</p>
  <p>27 位人物另有本地保存的完整画幅，其余人物沿用原图集或标明缺图。点击“完整传记”切换阅读方式，按 Esc 收回。手机可上下拖动档案顶部短线。点左弯箭头可回到上一处阅读位置。</p>
@@ -158,12 +159,12 @@ function aboutPage(){
  <p>查询年份决定人物、政体和纪事。参考疆界标示实际使用的地图年代。1715 年默认配 1714 年的 12 区详图，点击年份下方的切换按钮可改用 1715 年的 3 区概图。地图中各截面按年代顺序排列，拖动滑块不生成推算疆界。</p>
  <p>同一地点可能有多层职权。选择地方后可查当年统治者，并由其档案跳转其他任期。1938 年地图呈现当时吞并后的势力变化，1945 年底图为战后占领分区示意，均不表示对侵略或吞并的合法性作出认可。</p>
  <p>用分割线比较两个地图截面。选择同一地区时可另看两期独有和共有的图面范围，边缘差异也可能来自制图、投影配准和简化，不宜据此断定实际领土转让。</p><h3>查证与延伸阅读</h3>
- <p>个人档案列有结构化记录、传记索引或百科条目，便于逐项复查。专题史料帮助理解政体和时代，不能单独证明每条亲属关系。网站采用编写的中文概述，家属简档按公开资料组合。</p>
+ <p>个人档案按收录情况列出结构化记录、传记索引或百科条目，便于逐项复查。专题史料帮助理解政体和时代，不能单独证明每条亲属关系。网站采用编写的中文概述，家属简档按公开资料组合。</p>
  <div class="sources">${urlLink(xvSource,"凡尔赛宫 · 路易十五与法国王位（1715–1774）")}</div>
  ${refLinks(Object.keys(refs).filter(k=>!Object.hasOwn(localRefs,k)))}<details class="essay-sources"><summary>各地王表及相关事件 · ${Object.keys(localRefs).length} 条</summary>${refLinks(Object.keys(localRefs))}</details>
  <h3>资料与授权</h3>
- <p>亲属、外文名、地点及部分日期来自 Wikidata（CC0）。图片取自 Wikimedia Commons，按文件各自的许可使用。图片经裁切、缩放、锐化及压缩，采用相同方式共享的图片仍遵循相应版本的许可。作者、原图及许可见各人物档案。“剪影”表示本版暂无可用肖像。</p>
- ${ART.slice(0,3).map(creditLink).join('')}
+ <p>亲属、外文名、地点及部分日期来自 Wikidata（CC0）。图片取自 Wikimedia Commons，按文件各自的许可使用。缩略图经过裁切、缩放或压缩，部分经锐化或调色，采用相同方式共享的图片仍遵循相应版本的许可。作者、原图及许可见各人物档案。“剪影”表示本版暂无可用肖像。</p>
+ ${ART.map(creditLink).join('')}
  <div class="sources">${urlLink('https://www.wikidata.org/wiki/Wikidata:Licensing','Wikidata · CC0')}${urlLink('https://commons.wikimedia.org/','Wikimedia Commons · 图像馆藏')}${urlLink('https://github.com/aourednik/historical-basemaps','André Ourednik · Historical Basemaps，选区与简化，GPL-3.0')}${urlLink('https://www.naturalearthdata.com/','Natural Earth · 海岸与河流，公有领域')}${urlLink("https://github.com/google/fonts/tree/main/ofl/notoserifsc","Noto Serif SC · SIL OFL 1.1")}${urlLink("https://github.com/google/fonts/tree/main/ofl/cinzel","Cinzel · SIL OFL 1.1")}${urlLink("https://github.com/google/fonts/tree/main/ofl/cormorantgaramond","Cormorant Garamond · SIL OFL 1.1")}</div>
  <details class="map-references"><summary>逐幅地图图源与授权（${G.sources.length} 幅）</summary><p>各图层经投影配准、提取、矢量简化和中文标注，改编图层沿用相应原许可。Natural Earth 提供公有领域海岸线、河流、湖泊和地形晕渲。其余历史图层取自 André Ourednik 的 Historical Basemaps，采用 GPL 3.0。</p>${mapCommons()}</details><p>资料整理于 2026 年 12 月。所有图谱、照片和地图均已随站点保存，只有点击外部来源时才会打开其他网站。</p></article>`,'guide-panel')
 }

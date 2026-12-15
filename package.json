@@ -6,10 +6,12 @@
   "description": "德意志王朝志 · 家族、王位与历史疆域",
   "engines": {"node": ">=20"},
   "scripts": {
-    "test": "node tests/catalog.cjs && node tests/interactions.cjs && node tests/edge-cases.cjs",
+    "test": "node tools/credits.cjs --check && node tests/catalog.cjs && node tests/interactions.cjs && node tests/edge-cases.cjs",
     "test:catalog": "node tests/catalog.cjs",
     "test:ui": "node tests/interactions.cjs",
     "test:edges": "node tests/edge-cases.cjs",
+    "credits": "node tools/credits.cjs",
+    "test:credits": "node tools/credits.cjs --check",
     "test:a11y": "node tests/accessibility.cjs",
     "release": "python3 tools/release.py"
   },

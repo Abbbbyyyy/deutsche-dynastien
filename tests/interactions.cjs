@@ -90,6 +90,20 @@ async function exercise(browser,size){
  assert.ok(await p.evaluate(()=>!!state.spouse&&P[state.q].m.includes(state.spouse)));
  await mode('roots');await click('[data-act=depth][data-v="5"]');await settle();await snap('roots');
  assert.ok((await p.locator('.tree-node').count())>=5);
+ const fitAncestors=async()=>p.evaluate(()=>{
+  const area=document.querySelector('#treeArea').getBoundingClientRect();
+  const nodes=[...document.querySelectorAll('.lineage .node-main')];
+  const root=P[state.q],near=[state.q,...root.p,...root.p.flatMap(q=>P[q].p)];
+  return nodes.filter(n=>{
+   const r=n.getBoundingClientRect(),top=n.querySelector('.regalia')?.getBoundingClientRect().top??r.top;
+   return top<area.top-2||r.bottom>area.bottom+2||near.includes(n.dataset.v)&&(r.left<area.left-2||r.right>area.right+2)
+  }).map(n=>n.dataset.v)
+ });
+ assert.deepEqual(await fitAncestors(),[],'Ancestry should fit vertically');
+ await nav('tree/Q33550/roots/-/0/5/0');await settle();
+ assert.deepEqual(await fitAncestors(),[],'The first three generations should be in view');
+ await click('[data-act=depth][data-v="3"]');await settle();
+ assert.deepEqual(await fitAncestors(),[]);
  await mode('web');await click('[data-act=graphScope][data-v=house]');await hash('/branch/house');
  await click('[data-act=graphScope][data-v=kin]');await hash('/branch/kin');await snap('web');
  await click('[data-act=graphPeople]');await click('#graphMatches button');await p.waitForSelector('#panel',{state:'hidden'});
@@ -98,6 +112,12 @@ async function exercise(browser,size){
  await p.selectOption('#trackSpan','400');
  assert.ok((await text('#tracks')).includes('神圣罗马帝国')&&(await text('#tracks')).includes('普鲁士王国'));
  await snap('tracks');await click('.track-entry.reign-bar');await p.waitForSelector('#profile[open]');assert.equal(await get('#timeTracks').count(),0);await esc();
+ await p.keyboard.press('/');await p.fill('#finder','q33550');
+ assert.equal(await p.locator('#searchResults .person-line').count(),1);
+ await p.press('#finder','Enter');await assertOpen('Q33550');
+ assert.equal(await get('[data-act=copyPerson]').getAttribute('aria-label'),'复制人物编号');
+ assert.ok(await p.evaluate(()=>!profile.classList.contains('reading')),'Enter must not also activate a focus target in the profile');
+ await esc();await p.waitForSelector('#profile',{state:'hidden'});
  await p.keyboard.press('/');await p.fill('#finder','七年战争');await p.waitForSelector('.resource-row');
  await p.fill('#finder','1888');await snap('lookup');await p.press('#finder','Enter');
  await p.waitForSelector('#mapFrame');

@@ -12,8 +12,9 @@ for(const mode of modes){
  p.setDefaultTimeout(2400);
  await p.goto(base);await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
  if(mode==='night')await p.click('[data-act=theme]');
- for(const [id,url] of Object.entries({tree:'tree',panel:'tree/Q105013/family/-/0/0/0/bio/Q105013',read:'tree/Q33550/family/-/0/0/0/bio/Q33550/read',map:'map/1715/pr',compare:'map/1871/pr/1871/1815/50',succession:'tree/Q33550/succession/-/0/0/0/office/pr',alliances:'tree/Q105013/alliances',index:'people',time:'time',tracks:'tree/Q105013',find:'tree/Q33550'})){
+ for(const [id,url] of Object.entries({tree:'tree',roots:'tree/Q33550/roots/-/0/5/0',web:'tree/Q33550/web/-/0/0/0/branch/kin',guide:'tree/Q3044',panel:'tree/Q105013/family/-/0/0/0/bio/Q105013',read:'tree/Q33550/family/-/0/0/0/bio/Q33550/read',map:'map/1715/pr',inheritance:'map/1786/pr',compare:'map/1871/pr/1871/1815/50',succession:'tree/Q33550/succession/-/0/0/0/office/pr',alliances:'tree/Q105013/alliances',index:'people',time:'time',tracks:'tree/Q105013',find:'tree/Q33550'})){
  await p.evaluate(v=>location.hash=v,url);await p.waitForTimeout(100);
+ if(id==='guide')await p.click('#head [data-act=about]');
  if(id==='tracks')await p.click('.layers-link');
  if(id==='find')await p.click('[data-act=search]');
  await p.evaluate(()=>document.fonts.ready);

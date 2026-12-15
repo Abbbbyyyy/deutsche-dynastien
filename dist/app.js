@@ -137,6 +137,7 @@ function label(q){
 function names(q){return P[q].n}
 function searchSet(txt,lim=50,source=all){
  const v=clean(txt);if(!v)return source.slice(0,lim);
+ if(/^[qb]\d+$/.test(v)&&source.includes(v.toUpperCase()))return [v.toUpperCase()];
  const y=/^\d{3,4}$/.test(v)?+v:0;
  const arr=source.filter(q=>P[q].text.includes(v)||y&&P[q].t?.some(t=>t[1]<=y&&t[2]>=y));
  const score=q=>{let p=P[q];return (clean(p.n)===v||clean(p.l)===v||clean(p.e)===v?0:clean(p.n).startsWith(v)||clean(p.alias).includes(v)?6:y&&p.show?4:16)+p.rank};
