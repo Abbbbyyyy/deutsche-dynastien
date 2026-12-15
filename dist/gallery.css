@@ -1,0 +1,187 @@
+:root {
+ --paper:#f6f1e6; --warm:#fcf9f1; --ink:#29241e; --muted:#70604b;
+ --wine:#641f2b; --darkwine:#49131c; --gold:#a6874b;
+ --blue:#253e50; --drawer:clamp(385px,31vw,436px);
+}
+body:after {opacity:.034}
+body {background:radial-gradient(ellipse at 50% 43%,#fffdf7,var(--paper) 72%,#eae0ca)}
+#head {background:var(--warm)}
+.header-aux {gap:9px}
+.header-aux .square svg {width:19px;height:19px}
+.btn.claret {background:#641f2b;color:#fff8eb}
+.tree-bg .engrave {opacity:.19}
+.tree-node .face:not(.crowned) {border-color:#ae9565;box-shadow:0 3px 9px #39280626}
+.tree-node .face.crowned {box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--gold),0 5px 16px #432a1630}
+.face.imperial .regalia {color:var(--wine);width:42px;height:29px;top:-30px}
+.node-years {color:var(--nut)}
+#world .tree-node,.kin-lines path {transition:opacity .16s,stroke .16s}
+.tracing .tree-node:not(.kin-lit) {opacity:.34}
+.tracing .kin-lines [data-kin]:not(.kin-lit) {opacity:.24}
+.tracing .kin-lines .kin-lit {stroke:var(--wine);stroke-width:2.6}
+.node-main.examined .face,.tree-node.kin-lit .face {outline:3px solid var(--wine);outline-offset:5px}
+.tree-node.kin-lit .node-label {color:var(--wine)}
+[data-act=tracks] {color:var(--wine);flex-shrink:0}
+#treeArea:not(.ancestry) {inset:86px 0 63px;clip-path:inset(-24px 0 -15px)}
+#profile {z-index:15;--padding:23px;width:var(--drawer);box-shadow:-8px 0 40px #33200e1a}
+#profile:not(.reading) .bio-face {width:90px;height:90px;flex-basis:90px}
+#profile:not(.reading) .personal {gap:17px}
+#profile:not(.reading) .personal h1 {font-size:21px}
+#profile:not(.reading) .bio-actions {gap:5px}
+#profile:not(.reading) .bio-actions button {padding-inline:6px;font-size:13px}
+#profile:not(.reading) .inside {gap:3px;padding:0}
+#profile .profile-top .back-link {overflow:hidden;max-width:40%;max-height:38px}
+#profile .profile-top {background:var(--warm)}
+#profile.reading {width:100vw;max-width:none;border:0}
+.reading .profile-top,.reading .profile-content {max-width:850px;margin:auto}
+.reading .bio-text {font:17px/2 var(--serif)}
+.reading .personal h1 {font-size:clamp(23px,3vw,36px)}
+.reading .inside {position:sticky;top:56px;background:var(--warm);z-index:3}
+.reading section {scroll-margin-top:120px}
+@media(min-width:901px){
+ .with-archive #stage,.with-archive #era {margin-right:var(--drawer)}
+ .with-archive #profile:not(.reading) {top:var(--bar);height:calc(100dvh - var(--bar))}
+ .immersive.with-archive #profile:not(.reading) {top:0;height:100dvh}
+ .with-archive .tree-top {padding-inline:14px}
+ .with-archive .tree-options {gap:5px}
+ .with-archive .tree-options .btn {padding-inline:8px}
+ .with-archive .legend span {display:none}
+}
+@media(max-width:900px){
+ #profile:not(.reading) {inset:auto 0 0;width:100%;height:54dvh;border-radius:20px 20px 0 0;border-top:1px solid var(--line)}
+ #profile:not(.reading) .profile-top:after {content:"";position:absolute;top:5px;left:calc(50% - 23px);width:46px;height:4px;border-radius:4px;background:var(--line)}
+ .with-archive #stage {margin-bottom:54dvh}
+ .with-archive #era,.with-archive .tree-top,.with-archive .canvas-bottom {display:none}
+ .with-archive #treeArea {inset:8px 0;clip-path:inset(-6px 0)}
+ .with-archive .dynasty-page {padding-top:8px}
+}
+.dynasty-page {width:min(870px,100%);margin:auto;display:flex;flex-direction:column;min-height:0;height:100%;padding:26px var(--gutter) 0;gap:12px}
+.dynasty-title,.office-row,.match-row {display:flex;align-items:center;gap:12px}
+.dynasty-title {justify-content:space-between}
+.dynasty-page .selectbox {max-width:390px}
+#dynastyRows {overflow:auto;min-height:0;overscroll-behavior:contain;padding-bottom:28px}
+.office-row,.match-row {border-bottom:1px solid var(--line);padding:6px 0}
+.office-row>div {width:118px;flex:none;color:var(--wine);font:18px var(--num);border-left:2px solid var(--gold);padding-left:14px}
+.office-row small {display:block;font:12px var(--ui);margin-top:3px}
+.office-row .person-line,.match-row .person-line {flex:1;min-width:0;border:0}
+.match-row>span {font:14px var(--serif);color:var(--wine);white-space:nowrap}
+.match-row .digits {display:none}
+#panel.tracks-panel {width:min(1050px,96vw)}
+.tracks-panel .panel-body {overflow:auto}
+#tracks {min-width:680px;padding-bottom:12px}
+#tracks h3 {font-size:15px;margin:12px 0 6px}
+.ticks {display:flex;justify-content:space-between;font:14px var(--num);color:var(--muted);margin-top:16px}
+.band {position:relative;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 100%}
+.band button {position:absolute;border-radius:3px;background:var(--blue);color:#fffaf2;text-align:left;padding:0 6px;height:28px;font-size:13px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.band:nth-of-type(odd) button {background:#713848}
+.band button:is(:hover,:focus-visible) {width:max-content!important;z-index:2;box-shadow:0 2px 8px #0003}
+#baseYear {display:block;margin:3px auto 5px;font-size:13px;color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+#changes {margin-top:7px}
+#changes>div {display:flex;gap:10px;font-size:12px;margin-top:6px}
+#changes span:before {content:"";display:inline-block;width:10px;height:10px;background:#c57756;margin-right:4px}
+#changes span:nth-child(2):before {background:#e4bf75}
+#changes span:nth-child(3):before {background:#267572}
+.map-scroll {font-size:16px}
+@media(max-width:1100px){
+ .header-aux {gap:3px}
+ .header-aux .search-trigger span,.header-aux kbd {display:none}
+ .header-aux .search-trigger {border:0;background:none;width:32px;padding:0;justify-content:center}
+}
+@media(min-width:690px) and (max-width:850px){
+ .brand strong {font-size:17px}
+ .brand small {font-size:8px}
+ .brand img {width:33px}
+ #head nav {gap:14px}
+}
+@media(max-width:690px){
+ #treeArea:not(.ancestry) {inset:68px 0 54px}
+ .header-aux .square {width:30px}
+ .railwrap {gap:2px;padding-inline:6px}
+ .railwrap [data-act=tracks] {display:flex;width:30px}
+ .year-ctrl {grid-template-rows:33px auto 17px;gap:5px 8px}
+ .year-slider {grid-row:3}
+ #baseYear {grid-row:2;grid-column:1;margin:0;font-size:12px}
+ #mapForm {grid-row:1/3;grid-column:2}
+ #changes {grid-column:1/-1;grid-row:4;margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ #changes .selectbox {width:135px}
+ #changes>div {gap:5px;margin:0}
+ .match-row {display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .match-row>span,.match-row .ic,.office-row .digits {display:none}
+ .match-row .person-line {display:flex;flex-direction:column;align-items:start;padding:8px}
+ .match-row .rowmain {width:100%}
+ .office-row>div {width:84px;font-size:15px;padding-left:5px}
+ .office-row {gap:3px}
+ .dynasty-page {padding-top:14px}
+ #profile {--padding:16px}
+ .reading .inside {top:52px}
+}
+@media(max-height:650px){
+ #treeArea:not(.ancestry){inset:48px 0 40px}
+}
+@media(prefers-reduced-motion:reduce){#world .tree-node,.kin-lines path {transition:none}}
+
+:root[data-theme=night] {
+ color-scheme:dark;--paper:#142623;--warm:#1b302c;--ink:#f5ebd5;--nut:#dfcfaf;
+ --muted:#c4b89f;--line:#53635a;--wine:#ecc480;--darkwine:#ffe6af;--gold:#c7a266;
+ --ochre:#c6a970;--blue:#345569;
+}
+[data-theme=night] body {background:radial-gradient(ellipse,#213b35,#10211f);color:var(--ink)}
+[data-theme=night] .tree-bg {mix-blend-mode:screen;opacity:.17}
+[data-theme=night] .brand img {filter:invert(1) sepia(.6)}
+[data-theme=night] :is(#head,#era,#panel,#profile,.panel-title,.profile-top,.map-aside,.year-ctrl,.read-page,.read-wrap,.read-head,.term-head,.index-card,.guide-panel,.family-opt,.mode-row,.search-trigger,.zoom-strip,.legend,.kin-more,.source-note,.statline,.compare-bridge,.selectbox,select,.inputbox,.path-card,.map-choice button,.token,#tip,.term-row,.inside,.year-line input,.bio-actions .btn,.tree-options .btn,.outlined,.tree-choose,.person-line,.quick-focus,.map-result,.personal,.cart-notes,.map-key,.read-toolbar,.filters,.map-person,.era-tabs,.sheet-h,.map-catalog,.route-result) {
+ background:var(--warm);color:var(--ink);border-color:var(--line);
+}
+[data-theme=night] :is(#head,#era,#panel,#profile,#stage:not(.map),.map-aside,#tip) :is(h1,h2,h3,h4,b,strong,small,span,button,label,p,time,summary,input,a,em,div,select,td) {
+ color:var(--ink);border-color:var(--line);text-shadow:none;
+}
+[data-theme=night] :is(#head,#era,#panel,#profile,#stage,.map-aside) :is(.active,.chosen,.chosen span,.selected .node-label,.geo-link,.text-link,.caption,.node-role,.roman,.regalia,.lifespan,.epoch.chosen .epoch-date,.year-line input,a,.tree-node.kin-lit .node-label) {color:var(--wine)}
+[data-theme=night] :is(.node-years,.brand small,.title-group small,.muted,.rowmain span,.source-note,.digits) {color:var(--muted)!important}
+[data-theme=night] :is(#head,#era,#panel,#profile,#stage:not(.map),.map-aside) :is(button:hover,.picked,.choice,.selected-option,.claret,.token[aria-pressed=true],.segment button[aria-pressed=true],.current,.here) {background:#395047;color:var(--ink)}
+[data-theme=night] :is(#panel,#profile,#stage) :is(.claret,.claret:hover) {background:#783448;color:white}
+[data-theme=night] #mapArea {filter:brightness(.81) saturate(.9)}
+[data-theme=night] .map-frame {--paper:#f6f1e6;--warm:#fbf8f0;--ink:#29241e;--nut:#574936;--muted:#766752;--wine:#641f2b;color:#29241e;color-scheme:light}
+[data-theme=night] .map-frame :is(.zoom-strip,.outlined) {background:#f6f1e6;color:#29241e}
+[data-theme=night] .map-frame .digits {color:#29241e!important}
+[data-theme=night] .map-frame .map-pin span {color:#29241e}
+[data-theme=night] .kin-lines .blood {stroke:#bc9e6a}
+[data-theme=night] .kin-lines .marriage {stroke:#cf8c81}
+[data-theme=night] .tracing .kin-lines .kin-lit {stroke:#ffe09c}
+[data-theme=night] .tree-node .regalia {filter:none}
+[data-theme=night] .node-label {text-shadow:0 1px 3px var(--paper)}
+[data-theme=night] .node-main {background:transparent!important}
+[data-theme=night] .band button {background:#345569}
+[data-theme=night] .band:nth-of-type(odd) button {background:#713848}
+
+.track-window {max-width:100%;overflow:auto;padding:0 2px}
+.track-year {display:inline-flex;align-items:center;gap:10px;font-size:14px;margin:12px 0}
+.track-year input {background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:6px;width:86px}
+.band i {position:absolute;height:5px;background:var(--wine);border-radius:2px}
+.band button {font-size:13px;background:transparent!important;color:var(--ink);padding:0}
+.band button:is(:hover,:focus-visible) {background:var(--warm)!important;max-width:100%}
+[data-theme=night] .unknown {background:#344943;color:#c0b69b}
+[data-theme=night] #stage .tree-options .btn.claret {background:#783448}
+[data-theme=night] .map-aside :is(.chapter-note,.source-note,.map-term,.point-story,.map-sub,.read-chapter,.other-areas,.area-group,.cart-notes,.era-card) {background:var(--warm)}
+@media(max-width:900px){
+ .with-archive #treeArea:not(.ancestry){inset:8px 0}
+ .with-archive #treeArea .kin-more{display:none}
+ .with-archive .tree-node .node-years,.with-archive .tree-node .node-role{display:none}
+ .with-archive .tree-node .node-label{font-size:22px;max-width:125px}
+ .with-archive .central .node-label{max-width:230px;font-size:25px}
+}
+@media(max-width:690px){
+ #changes .selectbox {width:158px}
+ #changes select {font-size:13px}
+}
+
+[data-theme=night] :is(#panel,#profile,#stage,#head) :is(.step-card,.chapter-btn,.read-chapter,.chapter-note,.nearby,.trail-back,.depth-bar,.child-count,.suggestions button,.roll-entry,.kin-group summary span,.pan-hint,.web-hint,.search-trigger kbd,.filter-toggle span,.btn:not(.claret),.long-path summary:hover,.chapter-item:hover,.map-card:hover,.map-aside select) {
+ background:#263e38;color:var(--ink);border-color:var(--line)
+}
+[data-theme=night] input::placeholder {color:#bba987}
+[data-theme=night] .map-frame :is(#layerMenu,#regionTip,.side-year,.map-source) {color:#29241e}
+[data-theme=night] #head .brand:hover {background:transparent}
+@media(max-width:690px){
+ #tracks {min-width:0}
+ .band button {font-size:12px}
+ .band button:is(:focus-visible,:hover){left:0!important;max-width:100%;padding:0 4px}
+ #panel.tracks-panel .panel-body {padding-inline:12px}
+}
+

@@ -1,0 +1,20 @@
+{
+  "name": "deutsche-dynastien",
+  "version": "3.1.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "德意志王朝志 · 家族、王位与历史疆域",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "test": "node tests/catalog.cjs && node tests/interactions.cjs && node tests/edge-cases.cjs",
+    "test:catalog": "node tests/catalog.cjs",
+    "test:ui": "node tests/interactions.cjs",
+    "test:edges": "node tests/edge-cases.cjs",
+    "test:a11y": "node tests/accessibility.cjs",
+    "release": "python3 tools/release.py"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.1",
+    "playwright": "1.62.1"
+  }
+}

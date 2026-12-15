@@ -1,0 +1,142 @@
+/* Historical atlas */
+.map-screen .year-ctrl{display:block;min-width:0;padding:17px var(--pad) 12px;background:var(--warm)}
+.map-aside{min-width:0}
+.date-block{display:grid;grid-template-columns:minmax(132px,1.03fr) minmax(100px,1fr);gap:9px}
+.year-line label,#baseYear{display:flex;flex-direction:column;align-items:center;gap:2px;justify-content:center}
+.year-line label>span,#baseYear span{font:520 13px/1.4 var(--ui);letter-spacing:.09em;display:flex;gap:3px;align-items:center;color:var(--muted)}
+.year-line .square{height:38px;width:30px;border:0;background:none;flex-shrink:0}
+.map-screen .year-line input{width:84px;max-width:100%;font:600 32px/1.14 var(--num);padding:0;cursor:text}
+.map-screen #baseYear{margin:0;padding:0 0 0 7px;text-decoration:none;border-left:1px solid var(--line);border-radius:0;display:flex;color:var(--lapis)}
+#baseYear b{font:550 clamp(19px,1.68vw,25px)/1.4 var(--num);white-space:nowrap}
+#baseYear:hover,.sheet-picker button:hover,#sheetNote button:hover,.map-history .map-tenure:hover{background:var(--hover)}
+.map-screen .year-slider{margin:4px 0;gap:9px}
+.map-screen .year-slider input{height:22px}
+.map-screen .year-slider button{font:14px var(--num)}
+.sheet-picker{display:flex;align-items:center;gap:2px;margin:1px 0 8px}
+.sheet-picker>.square{width:25px;height:32px}
+.sheet-picker .square .ic{width:15px}
+#sheetRail{display:flex;position:relative;flex:1;overflow:auto;gap:3px;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior:contain}
+#sheetRail::-webkit-scrollbar{display:none}
+#sheetRail button{min-width:47px;scroll-snap-align:center;color:var(--nut);font:14px/2.2 var(--num);border-radius:4px;outline-offset:-3px}
+#sheetRail button[aria-pressed=true]{color:var(--warm);background:var(--wine);font-weight:700}
+#sheetNote:not(:empty){margin:7px 0 0;color:var(--muted);font:12px/1.6 var(--ui)}
+#sheetNote button{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;color:var(--wine)}
+#sheetNote span{display:block}
+.map-aside :is(#mapForm,#changes) select{background:var(--paper);border-color:var(--line);color:var(--ink);height:36px;padding-left:10px}
+.map-scroll{padding-top:19px}
+.map-scroll h2{font:650 22px/1.45 var(--serif);color:var(--ink)}
+.map-card .royal-name{font:13px/1.5 var(--ui);color:var(--wine);display:inline-block;margin:0 0 0 9px}
+.map-card strong{display:inline}
+.map-history{font-size:14px;color:var(--wine);padding:7px 0 8px;border-bottom:1px solid var(--line)}
+.map-history summary{padding:5px 0;font-weight:600}
+.map-history>div{margin:5px 0 9px}
+.map-tenure{display:grid;grid-template-columns:80px 1fr 16px;width:100%;text-align:left;padding:6px 2px;gap:6px;align-items:center;font-size:14px;color:var(--ink)}
+.map-tenure time{font:14px/1.5 var(--num)}
+.map-tenure small{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.map-tenure.term-now{background:var(--hover);color:var(--wine);font-weight:650}
+.political-key{font:13px/1.6 var(--ui);color:var(--muted);display:flex;align-items:baseline;column-gap:9px;flex-wrap:wrap;margin-top:8px}
+.political-key button{color:var(--lapis);border-bottom:1px dotted var(--gold);margin:3px 0}
+.political-key button:hover{color:var(--wine)}
+#changes{display:block;margin:6px 0 0}
+#changes .compare-actions{display:flex;gap:8px;align-items:center;margin:0;width:100%}
+#changes .compare-actions label,#changes .compare-actions small{flex:1;width:auto;font-size:13px}
+#changes .compare-actions button{flex-shrink:0;width:34px;height:34px;color:var(--wine)}
+#changes .compare-actions button:disabled,.sheet-picker button:disabled,.year-line button:disabled,#cmpToggle:disabled{cursor:default;opacity:.42}
+#compareDeck .cut-line{pointer-events:auto;touch-action:none;cursor:ew-resize}
+#compareDeck .cut-line::after{content:"";position:absolute;inset:0 -12px}
+#compareDeck #cutInput{opacity:0;pointer-events:none}
+#compareDeck .grip:focus-within{outline:2px solid #641f2b}
+.side-year.now:before{content:"参考疆界"}.side-year:not(.now):before{content:"对照疆界"}
+.show-diff #compareDeck :is(.grip,.cut-line,.side-year){display:none}
+#differenceLegend{position:absolute;top:22px;left:22px;font:13px/1.5 var(--ui);color:#29241e;background:#fffbefee;border-radius:6px;border:1px solid #b69a6d;padding:9px 12px;pointer-events:none}
+#differenceLegend div{display:flex;gap:14px;margin:4px 0}
+#differenceLegend span:before{content:'';display:inline-block;width:12px;height:12px;margin-right:5px;background:#b95f46;vertical-align:-1px}
+#differenceLegend span:nth-child(2):before{background:#e4bf75}
+#differenceLegend span:nth-child(3):before{background:#197574}
+#differenceLegend small{font-size:12px}
+.show-diff #zones>.map-piece{opacity:.38}
+.show-diff :is(.map-edge,.map-hatch){display:none}
+.map-frame .map-mode[aria-pressed=true]{color:#fffaf1;background:#641f2b}
+.map-frame :is(.map-mode,.cart-head .square){color:#49371e}
+[data-theme=night] .map-aside #sheetRail button[aria-pressed=true]{color:#202820!important;background:var(--gold)!important}
+[data-theme=night] .map-aside .year-line input,[data-theme=night] .map-aside #baseYear b{color:var(--wine)!important}
+[data-theme=night] .map-aside :is(.map-tenure small,.year-line label>span,#baseYear span,.cart-place){color:var(--muted)!important}
+[data-theme=night] .map-aside :is(.map-card .royal-name,.map-history summary,#sheetNote button){color:var(--wine)!important}
+@media(max-width:1150px),(max-height:777px){
+ .map-screen .year-ctrl{padding-block:11px 9px}
+ .map-screen .year-line input{width:72px;font-size:27px}
+ .map-screen .year-slider{margin:1px 0}
+ #sheetRail button{font-size:13px;min-width:43px}
+ .map-aside .map-scroll{padding-top:12px}
+ .map-screen .map-card{padding:10px 0}
+ .sheet-picker{margin-bottom:5px}
+ #differenceLegend{top:14px;left:14px;font-size:12px;padding:7px 9px}
+ #differenceLegend small{display:block;width:170px;line-height:1.35}
+}
+@media(max-width:885px){
+ .map-screen .year-ctrl{padding-inline:12px}
+ .map-frame .map-tools{gap:8px}
+ #mapFrame #mapStamp{padding:7px 9px}
+ .map-frame .map-mode{width:34px;justify-content:center;padding:0}.map-mode span{display:none}
+ .map-frame .atlas-menu{gap:5px}
+}
+@media(max-width:690px) and (orientation:portrait),(max-width:560px) and (min-height:481px){
+ .map-screen{grid-template-rows:minmax(0,1.08fr) minmax(0,1fr)}
+ .map-screen .year-ctrl{display:grid;grid-template-columns:minmax(139px,1fr) minmax(0,1.12fr);grid-template-rows:auto auto auto;align-items:center;gap:2px 7px;padding:7px 11px}
+ .map-screen .date-block{display:flex;align-items:center;gap:1px;flex-direction:column;grid-column:1;grid-row:1/3}
+ .map-screen .year-line{width:100%;justify-content:space-between}
+ .map-screen .year-line label{gap:0}
+ .map-screen .year-line label>span{font-size:11px}
+ .map-screen .year-line input{font-size:23px;width:59px}
+ .map-screen .year-line .square{width:28px;height:30px}
+ .map-screen #baseYear{font-size:12px;flex-direction:row;align-items:baseline;gap:4px;padding:0;border:0}
+ .map-screen #baseYear span{font-size:11px;letter-spacing:0;display:inline}
+ #baseYear span svg{display:none}
+ .map-screen #baseYear b{font-size:14px}
+ #mapForm{grid-column:2;grid-row:1}
+ .map-screen .year-slider{grid-row:2;grid-column:2;gap:5px}
+ .map-screen .year-slider button{font-size:12px}
+ .map-screen .year-slider input{height:20px}
+ .map-screen .sheet-picker{grid-row:3;grid-column:1/-1;margin:0}
+ .map-screen #sheetRail button{font-size:13px;min-width:43px;line-height:2.25}
+ .map-screen .sheet-picker>.square{height:29px;width:27px}
+ .map-aside :is(#mapForm,#changes) select{height:33px;padding-left:7px;padding-right:24px;font-size:13px}
+ .map-aside .selectbox .ic{right:7px}
+ #sheetNote:not(:empty){grid-column:1/-1;grid-row:auto;margin:0;text-align:center;font-size:12px}
+ #changes:not(:empty){grid-column:1/-1;grid-row:4;margin:0}
+ .map-aside .map-scroll{padding:9px 14px 32px}
+ .map-screen .map-card{gap:8px}.map-screen .map-card .mini{height:39px;width:39px}
+ .map-aside .map-scroll h2{font-size:18px}
+ .map-aside .map-scroll .cart-place{font-size:12px}
+ .map-screen .map-card .royal-name{font-size:12px}
+ #differenceLegend{left:10px;top:10px}
+ .map-frame #mapStamp .base-caption{display:none}
+}
+@media(max-height:684px){
+ .map-screen .map-aside{overflow:auto;display:block}
+ .map-screen .map-scroll{overflow:visible}
+ #differenceLegend{left:8px;top:8px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .map-screen .year-ctrl{padding:7px}
+ .map-screen .date-block{grid-template-columns:126px 1fr;gap:0}
+ .map-screen .year-line input{width:60px;font-size:23px}
+ #baseYear b{font-size:15px}
+ .map-frame #mapStamp .base-caption{display:none}
+ .map-frame .compass{display:none}
+ .map-screen .sheet-picker{margin:0}
+}
+
+
+.map-frame #cmpToggle[aria-pressed=true],.map-frame #cmpToggle[aria-pressed=true] span{color:#fffaf1!important}
+#sheetRail{gap:0}
+.map-screen #sheetRail button{flex:0 0 20%;min-width:0}
+@media(min-width:1380px),(max-width:690px) and (min-width:380px){
+ .map-screen #sheetRail button{flex-basis:14.2857143%}
+}
+@media(min-width:691px) and (max-width:810px) and (max-height:480px){
+ .map-screen .map-aside{padding-inline:0}
+}
+
+
+.map-aside .ministry{color:var(--ochre)}

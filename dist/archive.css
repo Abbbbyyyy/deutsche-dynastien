@@ -1,0 +1,229 @@
+/* Reading desk */
+:root{--sheet-size:clamp(245px,43dvh,510px)}
+.profile-top>.roman{white-space:nowrap;font-size:12px;letter-spacing:.13em;color:var(--ochre)}
+.profile-top .back-link{overflow:hidden;text-overflow:ellipsis;max-width:32%;white-space:nowrap}
+#profile:not(.reading) .profile-content{padding-top:22px}
+.profile-top>div{flex-shrink:0}
+.read-toggle,.succession-link{display:inline-flex;align-items:center;gap:6px;color:var(--wine);font-size:13px;font-weight:550;min-height:36px}
+.read-toggle{padding:0 7px;border-radius:4px}
+.succession-link{margin:12px 0 1px;text-align:left}
+.read-toggle:hover,.succession-link:hover{background:var(--hover)}
+.sheet-handle{display:none}
+#profile:not(.reading) .personal{margin-bottom:17px}
+#profile:not(.reading) .personal h1{line-height:1.38;letter-spacing:0;margin-top:2px;margin-bottom:2px}
+#profile:not(.reading) .personal p{font:600 18px/1.15 var(--latin);color:var(--nut)}
+#profile .personal .caption{color:var(--ochre)}
+#profile:not(.reading) .lifespan{margin-top:4px;font-size:16px}
+#profile:not(.reading) .inside{margin:15px 0;align-items:center}
+#profile:not(.reading) .inside button{font-size:13px;padding:12px 3px}
+#profile:not(.reading) .bio-text{margin:15px 0 10px;font:15px/1.85 var(--ui);color:var(--ink)}
+#profile:not(.reading) .life-facts{gap:5px 13px;margin:11px 0}
+#profile:not(.reading) .bio-actions button{flex:auto;gap:4px}
+#profile:not(.reading) .profile-content section{margin-top:20px}
+#profile:not(.reading) .reign{grid-template-columns:92px 1fr;padding:9px 0}
+#profile:not(.reading) .reign time{font-size:16px}
+#profile .reign .geo-link{color:var(--ochre);line-height:1.55}
+#profile .reign .geo-link:hover{text-decoration:underline}
+#profile:not(.reading) .person-line{gap:10px}
+#profile:not(.reading) .person-line .mini{height:37px;width:37px}
+#profile:not(.reading) .person-line .rowmain{min-width:0}
+#profile:not(.reading) .person-line .digits{font-size:13px}
+#profile:not(.reading) .person-line .rowmain strong{font-size:15px}
+#profile:not(.reading) .person-line .rowmain span{font-size:12px}
+#profile .profile-top{z-index:9;backdrop-filter:none}
+#profile.reading{inset:0;width:100%;max-width:100vw;height:100dvh;background:radial-gradient(at top left,#b2914b13,transparent 45%),var(--warm)}
+#profile.reading .profile-content,#profile.reading .profile-top{max-width:960px;padding-inline:clamp(25px,5vw,66px);margin:auto}
+#profile.reading .profile-content{padding-bottom:80px;padding-top:clamp(22px,5vh,57px)}
+#profile.reading .inside{top:56px;gap:12px;z-index:5;justify-content:space-between;padding-inline:5px;margin-bottom:5px}
+#profile.reading .inside button{font-size:15px;line-height:1.3;font-weight:550;min-height:44px}
+#profile.reading .profile-content h3{font-size:22px}
+#profile.reading .bio-actions{justify-content:center;gap:13px;margin:22px 0}
+#profile.reading .bio-actions .btn{flex:0 0 auto;padding-inline:19px;gap:8px}
+#profile.reading .bio-text{font:17px/2 var(--serif);margin-top:22px}
+#profile.reading .bio-text:first-letter{color:var(--wine);font-size:1.24em}
+#profile.reading .event{font:16px/1.8 var(--ui)}
+#profile.reading .event-year{min-height:29px}
+#profile.reading .reign{grid-template-columns:minmax(100px,22%) 1fr}
+#profile.reading .reign>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+#profile.reading .reign .geo-link{margin:0;font-size:13px}
+.biography-lead{display:grid;grid-template-columns:minmax(200px,42%) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,64px);margin-bottom:24px}
+.biography-plate{margin:0;text-align:center}
+.biography-plate button,.full-plate{display:block;width:100%;background:#493421;box-shadow:0 0 0 2px #826534,0 0 0 4px #e9d5a3,0 0 0 5px #715123,0 5px 20px #442d102b;padding:5px;border:2px solid #a68850;cursor:zoom-in}
+.biography-plate img{display:block;width:100%;height:auto;object-fit:contain;max-height:min(52dvh,495px)}
+.biography-plate figcaption{font-size:12px;color:var(--muted);margin-top:17px;overflow-wrap:anywhere}
+.biography-plate.small-plate{width:min(85%,255px);margin:auto}
+.biography-plate.small-plate img,.biography-plate.small-plate .unknown{aspect-ratio:1}
+.art-study .full-plate{max-width:min(92%,530px)}
+.art-study .full-plate img{width:100%;height:auto;max-height:55dvh;aspect-ratio:auto;object-fit:contain}
+#panel.art-panel{width:min(94vw,690px)}
+.crest-heading{display:flex;align-items:center;gap:12px;color:var(--ochre);font:600 16px/1.6 var(--serif);letter-spacing:.07em}
+.crest-heading .arms{width:40px;height:48px;display:block}
+.biography-copy h1{font-size:clamp(29px,3.15vw,44px);margin:15px 0 8px;letter-spacing:.02em;line-height:1.28;text-wrap:balance}
+.biography-copy .original-name{font:560 clamp(23px,2.45vw,32px)/1.15 var(--latin);overflow-wrap:anywhere;color:var(--muted)}
+.bio-years{font:clamp(20px,2vw,27px)/1.65 var(--num);color:var(--wine);margin-top:12px}
+.biography-copy .ornament{color:var(--gold);margin:18px 0 12px}
+.life-office{display:flex;flex-direction:column;gap:5px;font-size:19px;color:var(--lapis)}
+.life-office span{font:17px/1.5 var(--num);color:var(--nut)}
+.peer-axis,.peer-row>span:first-child{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.peer-axis{font:14px/1.5 var(--num);color:var(--muted);margin-top:13px;border-bottom:1px solid var(--line)}
+.peer-row{display:block;width:100%;padding:11px 0;text-align:left;color:var(--ink);border-bottom:1px solid var(--line)}
+.peer-row:hover{background:var(--hover);text-decoration:none}
+.peer-row b{font:660 15px/1.5 var(--serif)}
+.peer-row time{color:var(--wine);font:15px var(--num);white-space:nowrap}
+.peer-row small{color:var(--muted);font:12px/1.55 var(--ui)}
+.comparison-line{display:block;height:6px;margin-top:7px;position:relative;background:var(--parchment);border-radius:3px;overflow:hidden}
+.comparison-line i{position:absolute;background:#afa17d;top:0;bottom:0;min-width:2px}
+.comparison-line .synchronous{background:var(--lapis)}
+.peer-base .comparison-line .synchronous{background:var(--wine)}
+.plate-map{display:block;width:100%;margin:13px 0;position:relative;overflow:hidden;background:#b8cccc;box-shadow:0 0 0 1px var(--gold)}
+.plate-map svg:not(.ic){width:100%;height:clamp(175px,32vh,300px);display:block}
+.plate-map span{position:absolute;bottom:11px;left:11px;right:11px;display:flex;gap:8px;justify-content:space-between;align-items:center;background:var(--warm);padding:9px 13px;color:var(--wine)}
+.plate-map span small{white-space:nowrap}
+.plate-map:focus-visible,.plate-map:hover{outline:2px solid var(--wine)}
+@media(max-width:900px){
+ .with-archive #stage{margin-bottom:var(--sheet-size)}
+ #profile:not(.reading){height:var(--drag-height,var(--sheet-size));border-radius:17px 17px 0 0;border-left:0;box-shadow:0 -8px 26px #2715091f;--padding:19px}
+ #profile:not(.reading) .profile-top{padding-top:13px;min-height:60px}
+ #profile:not(.reading) .profile-top:after{display:none}
+ #profile:not(.reading) .sheet-handle{display:flex;position:absolute;top:0;left:calc(50% - 55px);width:110px;height:21px;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize;z-index:2}
+ .sheet-handle i{width:58px;height:4px;border-radius:2px;background:var(--line)}
+ #profile:not(.reading) .profile-content{padding-top:17px}
+ #profile:not(.reading) .profile-top .back-link{max-width:32%}
+ #profile:not(.reading) .personal .bio-face{height:79px;width:79px;flex-basis:79px}
+ #profile:not(.reading) .personal h1{font-size:20px}
+ #profile:not(.reading) .bio-actions .btn{min-height:37px}
+ .with-archive #stage .tree-top,.with-archive #stage .canvas-bottom{display:none}
+ .with-archive #stage .dynasty-reader{padding-top:8px}
+ body.with-archive #stage .tree-node .node-years{display:block}
+ body.with-archive #stage #world.short .node-years{display:none}
+}
+@media(max-width:690px){
+ #profile.reading .profile-content,#profile.reading .profile-top{padding-inline:20px}
+ #profile.reading .profile-top{padding-inline:12px}
+ #profile.reading .biography-lead{gap:18px;grid-template-columns:39% minmax(0,1fr);align-items:center;margin:6px 0 21px}
+ .biography-plate figcaption{font-size:10px;line-height:1.35}
+ .biography-copy h1{font-size:clamp(21px,5.9vw,31px);margin:10px 0}
+ .biography-copy .original-name{font-size:20px}.bio-years{font-size:17px;margin-top:6px}
+ .crest-heading{gap:7px;font-size:13px}.crest-heading .arms{width:25px;height:31px}
+ .biography-copy .ornament{width:90px;margin:7px 0 4px}
+ .life-office{font-size:14px;gap:0}.life-office span{font-size:14px}
+ #profile.reading .bio-actions{gap:6px}
+ #profile.reading .bio-actions .btn{font-size:13px;padding:0 8px;gap:4px;flex:1 0 auto}
+ #profile.reading .inside{top:52px;gap:5px;padding-inline:0}
+ #profile.reading .inside button{font-size:13px;padding:11px 3px}
+ #profile.reading .profile-content h3{font-size:19px}
+ #profile.reading .event,#profile.reading .bio-text{font-size:15px}
+ #profile.reading .plate-map span{font-size:13px;flex-wrap:wrap;gap:3px}
+ .profile-top .read-toggle{padding-inline:3px}
+ .profile-top>.roman{font-size:11px;letter-spacing:.1em}
+ .profile-top .back-link{max-width:30%}
+}
+@media(max-width:400px){
+ #profile:not(.reading){--padding:15px}
+ .read-toggle{font-size:12px}
+ #profile:not(.reading) .personal{gap:15px}
+ #profile:not(.reading) .personal h1{font-size:18px}
+ #profile:not(.reading) .personal p{font-size:16px}
+ #profile:not(.reading) .bio-actions button{font-size:12px;padding-inline:5px}
+ #profile.reading .bio-actions .btn{padding-inline:6px;font-size:12px}
+ #profile.reading .inside button{font-size:12px;padding-inline:0}
+}
+@media(max-width:359px){
+ #profile .profile-top .back-link{max-width:25%}
+ .profile-top>.roman{display:none}
+ #profile .profile-top>div{margin-left:auto}
+ .header-aux:has(.previous-page) .square,.header-aux:has(.previous-page) .search-trigger{width:30px}
+ .brand:has(+ nav + .header-aux .previous-page) img{display:none}
+ #profile .bio-actions button .ic{display:none}
+}
+@media(max-height:600px) and (max-width:900px) and (min-width:621px) and (orientation:landscape){
+ .with-archive #stage{margin-bottom:0;margin-right:min(44vw,352px)}
+ #profile:not(.reading){top:var(--bar);width:min(44vw,352px);height:calc(100dvh - var(--bar));inset-inline:auto 0;border-radius:0;border-left:1px solid var(--line);--padding:13px}
+ #profile:not(.reading) .sheet-handle{display:none}
+ #profile:not(.reading) .profile-top>.roman,#profile:not(.reading) .bio-actions button .ic{display:none}
+ #profile:not(.reading) .profile-top{padding-top:4px;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){:root *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* The office list uses time, name and kinship as separate columns. */
+.dynasty-reader{position:relative;display:flex;flex-direction:column;align-self:center;width:min(100%,1030px);padding:clamp(73px,10vh,108px) var(--gutter) 0;min-height:0;flex:1}
+.dynasty-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:15px}
+.dynasty-filters>.selectbox,.dynasty-filters>#otherHouse:not(:empty){flex:1;min-width:0;max-width:340px}
+#otherHouse:empty{display:none}
+.dynasty-filters select{font-size:14px;font-family:var(--ui)}
+#dynastyCount{margin-left:auto;display:flex;gap:15px;align-items:center;color:var(--muted);font-size:13px}
+#dynastyCount button{min-height:32px}
+.dynasty-note{font-size:13px;color:var(--muted);line-height:1.7;padding:12px 0;border-bottom:1px solid var(--line)}
+#dynastyRows{position:relative;padding:9px 4px 40px 0;scrollbar-gutter:stable;outline-offset:-3px}
+#dynastyRows:focus-visible{outline-offset:-3px}
+.tenure{position:relative;display:grid;grid-template-columns:22% minmax(0,1.25fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 8px 9px 18px}
+.tenure-list{position:relative;padding-top:6px}
+.tenure-list:before{content:"";position:absolute;left:5px;top:50px;bottom:49px;border-left:1px solid var(--gold)}
+.tenure:before{position:absolute;content:"";width:7px;height:7px;left:1px;background:var(--paper);border:1px solid var(--gold);transform:rotate(45deg)}
+.tenure-selection{background:linear-gradient(90deg,#aa81451c,transparent 85%)}
+.tenure-selection:before{background:var(--wine);border-color:var(--wine)}
+.term-stamp{display:flex;flex-direction:column;gap:5px;align-items:start;padding-left:10px;min-width:0}
+.term-stamp time{font:clamp(17px,1.65vw,23px)/1.15 var(--num);color:var(--wine);letter-spacing:.025em}
+.term-stamp small,.alliance-person small{font:13px/1.4 var(--ui);color:var(--ochre);overflow-wrap:anywhere}
+.sovereign,.alliance-person{display:flex;align-items:center;text-align:left;gap:18px;min-width:0;padding:5px 0}
+.sovereign>span:last-child,.alliance-person>span:last-child{display:flex;flex-direction:column;min-width:0;gap:3px}
+.sovereign strong,.alliance-person b{color:var(--ink);font:680 18px/1.45 var(--serif);overflow-wrap:anywhere}
+.sovereign em{color:var(--muted);font:560 17px/1.22 var(--latin);overflow-wrap:anywhere}
+.sovereign .mini,.alliance-person .mini{width:58px;height:58px}
+.sovereign:hover strong,.tenure-selection strong,.alliance-person:hover b{color:var(--wine)}
+.term-caption{font:14px/1.66 var(--ui);color:var(--nut);display:flex;gap:3px;flex-direction:column}
+.tenure-tools{display:flex;gap:4px;align-items:center}
+.tenure-tools .square{color:var(--ochre)}
+.tenure-tie{padding-left:26px;position:relative;display:flex;align-items:center;gap:10px}
+.tenure-tie:after{content:"";height:1px;background:var(--line);opacity:.7;flex:1}
+.tenure-tie button,.tenure-tie>span{display:flex;align-items:center;gap:8px;font-size:13px;min-height:30px;color:var(--wine)}
+.tenure-tie.parallel button,.tenure-tie.gap button{color:var(--lapis)}
+.tenure-tie button:hover{text-decoration:underline;text-underline-offset:4px}
+.other-offices{margin:12px 0;padding:14px 0;border-block:1px solid var(--line);font-size:14px}
+.other-offices summary{cursor:pointer;color:var(--wine);font-weight:600}
+.alliance{display:grid;grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr);align-items:center;gap:clamp(10px,3vw,45px);padding:12px 4px;border-bottom:1px solid var(--line)}
+.marriage-jump{display:flex;gap:4px;align-items:center;flex-direction:column;color:var(--wine);line-height:1.5}
+.marriage-jump:hover small{text-decoration:underline}
+.alliance-person time{font:15px var(--num);color:var(--muted)}
+@container genealogy (max-width:800px){
+ .dynasty-reader{padding-inline:20px}
+ .tenure{grid-template-columns:22% minmax(0,1fr) 78px;gap:6px 13px;padding:9px 0 9px 12px}
+ .tenure-tools{grid-column:3;grid-row:1/3}.sovereign{grid-column:2;grid-row:1;gap:13px;padding:0}
+ .term-caption{grid-column:2;grid-row:2;font-size:12px}.term-stamp{grid-column:1;grid-row:1/3}
+ .term-stamp time{font-size:16px}.term-stamp small{font-size:12px}
+ .sovereign strong,.alliance-person b{font-size:16px}
+ .sovereign .mini,.alliance-person .mini{width:44px;height:44px}
+ .tenure-tie{padding-left:19px}.alliance{gap:15px;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)}
+ .alliance-person{gap:12px}
+ .dynasty-note{padding-block:9px;font-size:12px}
+}
+@container genealogy (max-width:600px){
+ .dynasty-reader{padding:63px 14px 0}
+ .dynasty-filters{gap:7px;padding-top:10px}
+ .dynasty-filters select{font-size:13px;height:37px}
+ .dynasty-filters:has(#marriedWith) #dynastyCount{display:none}
+ #dynastyCount span{display:none}
+ #dynastyRows{padding-right:0;scrollbar-gutter:auto}
+ .tenure{grid-template-columns:25% minmax(0,1fr) 36px;gap:4px 6px}
+ .sovereign{gap:10px}.sovereign .mini,.alliance-person .mini{width:38px;height:38px}
+ .sovereign strong,.alliance-person b{font-size:15px}
+ .term-stamp{padding-left:5px}.term-stamp time{font-size:14px;letter-spacing:0}
+ .tenure-tools{flex-direction:column;gap:0}.tenure-tools .square{width:35px;height:36px}
+ .sovereign em{font-size:15px}
+ .term-caption{font-size:12px;line-height:1.4}
+ .alliance{gap:5px;padding:8px 1px}
+ .alliance-person{flex-direction:column;text-align:center;gap:8px}
+ .alliance-person small{font-size:12px}
+ .alliance-person time{font-size:13px}
+}
+
+@media(max-height:620px) and (max-width:620px){
+ #profile:not(.reading) .profile-top{padding-top:13px;min-height:50px;padding-inline:13px}
+ .with-archive #stage{margin-right:0}
+ #profile:not(.reading){--padding:13px;width:100%;inset:auto 0 0;max-height:70dvh}
+ #profile .profile-top .back-link{max-width:30%;flex-shrink:1;min-width:37px}
+ #profile .profile-top .back-link svg{flex-shrink:0}
+ .profile-top .read-toggle span{display:none}
+ .profile-top .read-toggle{width:33px;display:inline-flex;justify-content:center}
+}

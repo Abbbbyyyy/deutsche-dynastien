@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+release/
+coverage/
+qa/
+.openai/
+.env
+.env.*
+*.log
+*.zip
+__pycache__/
+
