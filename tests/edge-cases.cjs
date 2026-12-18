@@ -56,6 +56,11 @@ try{
  assert.ok((await page.evaluate(()=>state.cut))>66);
  await $('#cmpToggle').tap();await wait();await pinch('#mapArea');
  await page.goto(base+'#map/1715/pr/1714');await wait();await page.click('#layerToggle');
+ const relief=await page.evaluate(()=>({depth:document.querySelector('#cartography .land-depth')?.getAttribute('transform'),depthOpacity:getComputedStyle(document.querySelector('.land-depth')).opacity,depthPointer:getComputedStyle(document.querySelector('.land-depth')).pointerEvents,gradient:!!document.querySelector('#cartography #relief-light'),light:!!document.querySelector('#cartography .terrain-light'),basin:document.querySelector('#cartography .basin')?.getAttribute('href')}));
+ assert.deepEqual(relief,{depth:'translate(0 2.5)',depthOpacity:'0.22',depthPointer:'none',gradient:true,light:true,basin:'art/relief.webp'});
+ await page.uncheck('[data-layer=relief]');
+ assert.deepEqual(await page.evaluate(()=>[getComputedStyle(document.querySelector('.basin')).display,getComputedStyle(document.querySelector('.terrain-light')).display]),['none','none']);
+ await page.check('[data-layer=relief]');
  await page.uncheck('[data-layer=towns]');await page.click('#layerToggle');await wait();
  assert.equal(await page.locator('.map-town:visible').count(),0);
  await page.click('#layerToggle');await page.check('[data-layer=towns]');await page.click('#layerToggle');

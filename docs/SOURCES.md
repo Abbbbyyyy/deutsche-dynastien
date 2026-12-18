@@ -24,6 +24,8 @@
 
 36 个截面使用欧洲等积方位投影 EPSG:3035。图层保存在 [`atlas.js`](../dist/atlas.js) 的 `geo.borders` 中，可以读取和修改 SVG 路径。
 
+地形起伏使用项目已有的本地晕渲图层，并通过原创 SVG 渐变增加柔和方向光。本次视觉更新未新增地图图像、PDF 或第三方底图素材。光影仅用于视觉层次，不表示疆界、面积或政治控制。
+
 - [André Ourednik 的 Historical Basemaps](https://github.com/aourednik/historical-basemaps) 提供部分历史底图。筛选、合并、简化和重投影后的相关数据沿用 [GPL-3.0](../dist/licenses/Historical-Basemaps.txt)。
 - [地图与装饰清单](illustrations.csv) 列出 17 份 Wikimedia Commons 历史图源和 5 份装饰图像。历史图源可能只覆盖一幅地图的某个区域，同一文件也可能用于多个年代。各图层经配准、重描、选区、简化和中文标注，沿用对应条目的授权条件。
 - [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 提供公有领域的海岸线、水系与地形参考。地图地点标示政治、巡行、加冕或选举中心，不能据此推定固定首都。

@@ -188,6 +188,7 @@ function mapNotes(snap){
  showPanel('读懂这张地图',`<article class="atlas-guide"><div class="edition-title">${snap?captionYear(snap)+' 年 · '+validMaps[snap]:'早期家族'} </div>
  <p>${esc(boundaryNote(state.year,snap))}</p>
  <h3>颜色和标记代表什么</h3><p>细线分隔领地。较深的外框标出帝国或邦联，斜纹表示选中的区域。圆点标出宫廷、加冕地、议会等地点。许多中世纪国王巡行执政，没有固定首都。</p>
+ <p>底图叠加了原创的柔和方向光，并增强现有地形晕渲，以呈现地表起伏与纸张层次。光影仅作视觉表现，不编码疆界、领土面积或政治控制强度；历史疆界仍是平面示意。</p>
  <p>用滚轮或双指缩放，拖动画面平移。点击区域或地点查看人物，点击头像打开档案。缩小时会隐藏次要标签，可以在右侧地区选择框中查找。</p>
  <h3>如何比较两个时期</h3><p>使用“对照”选择另一幅图，移动中间的分界线。左侧只显示对照年的地理底图，右侧对应当前查询。可拖动竖线，或用方向键调整分界。选择两图都有的同一地区后，可看早晚两期轮廓叠合。丧失、保留、新增仅指图上范围，图稿尺度、概括方式、行政定义也会造成差异。</p><p>上方滑块按年份等比例排列，下方依次列出 36 个存档截面，间距不代表年数。滑动年份时只换用已有地图，绝不按年份插值。</p>
  <h3>疆界资料</h3><p>以自然地球数据为底图，采用欧洲等积方位投影（EPSG:3035）。比例尺取中心地带近似值，指北针显示格网北。历史图经控制点配准、轮廓提取与简化，不能据图精测疆界、面积或归属年份。</p>
@@ -198,13 +199,15 @@ function mapNotes(snap){
 function cartFront(){
  return `<svg id="cartography" width="100%" height="100%" aria-hidden="true"><defs>
  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V6" stroke="#803d20" opacity=".18" stroke-width="1"/></pattern>
+ <linearGradient id="relief-light" gradientUnits="userSpaceOnUse" x1="-720" y1="-720" x2="980" y2="1450"><stop offset="0" stop-color="#fff9e9" stop-opacity=".20"/><stop offset=".42" stop-color="#fff9e9" stop-opacity=".05"/><stop offset="1" stop-color="#574933" stop-opacity=".10"/></linearGradient>
  <path id="continents" fill-rule="evenodd" clip-rule="evenodd" d="${G.land}"/>
  <clipPath id="clipLand"><use href="#continents"/></clipPath>
  <clipPath id="oldMask"><rect id="oldLimit" x="0" y="0" width="0" height="100%"/></clipPath>
  <clipPath id="newMask"><rect id="liveLimit" x="0" y="0" width="100%" height="100%"/></clipPath>
  </defs>
- <g id="earth"><use href="#continents" class="shore-echo"/><use href="#continents" class="land-base"/><path class="geo-grid" d="${G.grid}"/></g>
+ <g id="earth"><use href="#continents" class="shore-echo"/><use href="#continents" class="land-depth" transform="translate(0 2.5)"/><use href="#continents" class="land-base"/><path class="geo-grid" d="${G.grid}"/></g>
  <g clip-path="url(#oldMask)"><g id="otherMap"></g></g><g clip-path="url(#newMask)"><g id="zones"></g></g>
+ <g class="terrain-light" clip-path="url(#clipLand)" pointer-events="none"><rect x="-2000" y="-1500" width="5000" height="4000" fill="url(#relief-light)"/></g>
  <g id="hydro" pointer-events="none"><g clip-path="url(#clipLand)"><image href="art/relief.webp" class="basin" width="2210" height="2060" x="-900" y="-700" preserveAspectRatio="none"/></g>
  <path class="stream" d="${G.rivers}"/><path class="lake" d="${G.lakes}"/><use href="#continents" class="coast-ink"/></g></svg>`
 }

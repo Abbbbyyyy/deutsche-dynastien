@@ -65,7 +65,7 @@ async function exercise(browser,size){
  assert.equal(await get('.bookmark').getAttribute('aria-pressed'),'true');
  await esc();await p.waitForSelector('#profile',{state:'hidden'});
  await click('[data-act=theme]');await snap('night');
- await hash('#tree/');await p.reload();await p.waitForSelector('.node-main');
+ await p.waitForFunction(()=>location.hash.startsWith('#tree/')&&!location.hash.includes('/bio/'));await p.reload();await p.waitForSelector('.node-main');
  assert.equal(await p.evaluate(()=>[rootPage.dataset.theme,shelf.includes('Q33550')].join('/')),'night/true');
  await click('[data-act=theme]');
  await nav('tree/Q9439/family/-/0/0/0/bio/Q9439');
